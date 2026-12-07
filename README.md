@@ -1,13 +1,36 @@
 # interactive-video-labs-fastapi
-
 <p align="center">
-  <img src="https://raw.githubusercontent.com/interactive-video-labs/docs/main/logo.svg" width="200" alt="Interactive Video Labs Logo" />
+  <img src="https://interactive-video-labs.github.io/assets/logo.svg" width="200" alt="Interactive Video Labs Logo" />
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/pypi/v/interactive-video-labs-fastapi" alt="PyPI Version" />
-  <img src="https://img.shields.io/pypi/l/interactive-video-labs-fastapi" alt="License" />
-  <img src="https://img.shields.io/pypi/dm/interactive-video-labs-fastapi" alt="PyPI Downloads" />
+  <a href="https://pypi.org/project/interactive-video-labs-fastapi/">
+    <img src="https://img.shields.io/pypi/v/interactive-video-labs-fastapi" alt="PyPI Version" />
+  </a>
+  <a href="https://pypi.org/project/interactive-video-labs-fastapi/">
+    <img src="https://img.shields.io/pypi/l/interactive-video-labs-fastapi" alt="PyPI License" />
+  </a>
+  <a href="https://pypi.org/project/interactive-video-labs-fastapi/">
+    <img src="https://img.shields.io/pypi/dm/interactive-video-labs-fastapi" alt="PyPI Downloads" />
+  </a>
+  <a href="https://github.com/interactive-video-labs/interactive-video-labs-fastapi/actions/workflows/test.yml">
+    <img src="https://github.com/interactive-video-labs/interactive-video-labs-fastapi/actions/workflows/test.yml/badge.svg" alt="Build Status" />
+  </a>
+  <a href="CODE_OF_CONDUCT.md">
+    <img src="https://img.shields.io/badge/code_of_conduct-enforced-blue.svg" alt="Code of Conduct Enforced" />
+  </a>
+  <a href="SECURITY.md">
+    <img src="https://img.shields.io/badge/security-policy-blue.svg" alt="Security Policy" />
+  </a>
+  <a href="https://github.com/interactive-video-labs/interactive-video-labs-fastapi/stargazers">
+    <img src="https://img.shields.io/github/stars/interactive-video-labs/interactive-video-labs-fastapi?style=social" alt="GitHub Stars" />
+  </a>
+  <a href="https://github.com/interactive-video-labs/interactive-video-labs-fastapi/issues">
+    <img src="https://img.shields.io/github/issues/interactive-video-labs/interactive-video-labs-fastapi" alt="Open Issues" />
+  </a>
+  <a href="https://github.com/interactive-video-labs/interactive-video-labs-fastapi/commits">
+    <img src="https://img.shields.io/github/last-commit/interactive-video-labs/interactive-video-labs-fastapi" alt="Last Commit" />
+  </a>
 </p>
 
 FastAPI adapter for [`interactive-video-labs-core`](https://pypi.org/project/interactive-video-labs-core/).
