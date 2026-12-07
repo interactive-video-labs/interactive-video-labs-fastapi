@@ -445,13 +445,13 @@ files = [
 
 [[package]]
 name = "interactive-video-labs-core"
-version = "0.3.0"
+version = "0.3.2"
 description = "Framework-agnostic Python backend core and storage adapters for syncing interactive video state and decision ledgers"
 optional = false
 python-versions = "<4.0,>=3.10"
 files = [
-    {file = "interactive_video_labs_core-0.3.0-py3-none-any.whl", hash = "sha256:244eef4e79134898771a7b4051480e253f51f4687f272ff26e3405e0d3fb8001"},
-    {file = "interactive_video_labs_core-0.3.0.tar.gz", hash = "sha256:1ef41f0261ee288921673d289c1ad62aac3e380f3a8026c3a3f87131896fe1b2"},
+    {file = "interactive_video_labs_core-0.3.2-py3-none-any.whl", hash = "sha256:80a9f932a17160e7a49ac4abc06c442e26c1d51d582f208241380d67b455bda6"},
+    {file = "interactive_video_labs_core-0.3.2.tar.gz", hash = "sha256:be6124a0c25670e483ee98e9f39be3b346d12b7f7b5cb083354d65d5bc9184da"},
 ]
 
 [package.dependencies]
