@@ -359,6 +359,10 @@ development and pull request guidance, and review [DEVELOPER.md](DEVELOPER.md)
 and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) before submitting an issue or pull
 request.
 
+## Security
+
+To report a suspected vulnerability, follow our [security policy](SECURITY.md).
+
 ---
 
 ## License
