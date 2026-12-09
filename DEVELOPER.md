@@ -20,7 +20,7 @@ cd interactive-video-labs-fastapi
 poetry install
 ```
 
-The package depends on `interactive-video-labs-core` 0.3.0 or newer. If you are
+The package depends on `interactive-video-labs-core` 0.3.2 or newer. If you are
 developing against an unpublished core version, install the core package into
 the Poetry environment from its repository before working on this wrapper.
 
@@ -74,9 +74,11 @@ interactive_video_labs_fastapi/
 ├── dependencies.py    # Request-scoped SQLAlchemy repository
 ├── main.py            # Default ASGI application
 ├── models.py          # Request and response models
-└── routes.py          # API endpoint handlers
+├── routes.py          # Existing API endpoint handlers
+└── stream_routes.py   # Mountable stream token router
 tests/
-└── test_api.py
+├── test_api.py
+└── test_stream_tokens.py
 ```
 
 ## Implementation Notes

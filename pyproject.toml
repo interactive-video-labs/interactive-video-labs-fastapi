@@ -13,7 +13,7 @@ packages = [{ include = "interactive_video_labs_fastapi", from = "." }]
 python = "^3.10"
 fastapi = ">=0.115"
 uvicorn = { version = ">=0.30", extras = ["standard"] }
-interactive-video-labs-core = ">=0.3.0"
+interactive-video-labs-core = ">=0.3.2"
 sqlalchemy = ">=2.0"
 aiosqlite = ">=0.20"
 

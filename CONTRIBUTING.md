@@ -42,7 +42,7 @@ cd interactive-video-labs-fastapi
 poetry install
 ```
 
-The package depends on `interactive-video-labs-core` 0.3.0 or newer. If you are
+The package depends on `interactive-video-labs-core` 0.3.2 or newer. If you are
 developing against an unpublished core version, install that version into the
 Poetry environment before working on this adapter.
 
@@ -60,9 +60,11 @@ interactive-video-labs-fastapi/
 │   ├── dependencies.py
 │   ├── main.py
 │   ├── models.py
-│   └── routes.py
+│   ├── routes.py
+│   └── stream_routes.py
 ├── tests/
-│   └── test_api.py
+│   ├── test_api.py
+│   └── test_stream_tokens.py
 ├── pyproject.toml
 ├── README.md
 └── DEVELOPER.md

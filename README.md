@@ -49,6 +49,7 @@ The core 0.3.0 live protocol is framework-agnostic. The wrapper does not add HTT
 - **Decision API:** Persist viewer choices through the core session repository.
 - **Session resume API:** Reconstruct the latest node and playback position.
 - **Transition validation:** Check whether a choice is allowed for the current node.
+- **Short-lived stream tokens:** Mount FastAPI routes for entitlement-checked credential issuance and refresh.
 - **Typed request models:** Validate transition requests with Pydantic.
 - **Async SQLAlchemy storage:** Use request-scoped async sessions and core SQLAlchemy models.
 - **Automatic startup setup:** Create the core database tables in the application lifespan.
@@ -63,7 +64,7 @@ The core 0.3.0 live protocol is framework-agnostic. The wrapper does not add HTT
 - FastAPI 0.115 or newer
 - Pydantic 2.x
 - SQLAlchemy 2.x
-- `interactive-video-labs-core` 0.3.0 or newer
+- `interactive-video-labs-core` 0.3.2 or newer
 
 ---
 
@@ -162,6 +163,95 @@ Example response:
 ```
 
 When no decision exists for the user and session, the endpoint returns `null`.
+
+---
+
+## Stream Token Routes
+
+Mount `create_router()` to add `POST /stream-token` and
+`POST /stream-token/refresh` (the final paths include your chosen prefix). The
+host supplies an entitlement checker that authenticates the request and loads
+the current entitlement, plus a core `AbstractStreamSigner` implementation for
+the CDN or storage provider. The client does not send `user_id`; the router
+derives it from the checked entitlement.
+
+```python
+from fastapi import FastAPI, Request
+
+from interactive_video_labs_fastapi import StreamTokenPayload, create_router
+from interactive_video_backend_core.logic import AbstractStreamSigner
+from interactive_video_backend_core.models import (
+    PlaybackEntitlement,
+    StreamCredential,
+)
+
+
+class MyCDNSigner(AbstractStreamSigner):
+    async def sign(self, request, expires_at) -> StreamCredential:
+        signed_url = await cdn_client.create_signed_url(
+            video_id=request.video_id,
+            segment_id=request.segment_id,
+            expires_at=expires_at,
+        )
+        return StreamCredential(signed_url=signed_url)
+
+
+async def verify_lesson_access(
+    request: Request,
+    payload: StreamTokenPayload,
+) -> PlaybackEntitlement:
+    user_id = request.state.user_id  # Set by the host application's auth middleware.
+    return await load_entitlement(
+        user_id=user_id,
+        session_id=payload.session_id,
+    )
+
+
+app = FastAPI()
+app.include_router(
+    create_router(
+        stream_signer=MyCDNSigner(),
+        entitlement_checker=verify_lesson_access,
+        # Optional: audit_hook=token_audit_hook,
+    ),
+    prefix="/api/ivl",
+)
+```
+
+The checker must authenticate the viewer and load entitlement state from
+trusted server-side data on every call, including refresh. It may raise a
+FastAPI `HTTPException` such as `401` when authentication is missing. Inactive,
+expired, mismatched, or non-entitled sessions receive `403`; malformed payloads
+and TTLs outside 30–900 seconds receive `422`. Signer failures are not hidden.
+Implement the core `AbstractStreamTokenAuditHook` to persist successful
+`issued` and `refreshed` events; the core audit contract deliberately excludes
+the generated credential. Pass its instance to `create_router` with
+`audit_hook=...`.
+
+Connect the player's `onStreamTokenExpiring` callback to the refresh route and
+return the response JSON in the core `StreamTokenResponse` shape:
+
+```typescript
+const player = new InteractiveVideoPlayer({
+  // ...video and player configuration
+  onStreamTokenExpiring: async () => {
+    const response = await fetch("/api/ivl/stream-token/refresh", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        session_id: sessionId,
+        video_id: videoId,
+        segment_id: currentSegmentId,
+        ttl_seconds: 300,
+      }),
+    });
+    if (!response.ok) {
+      throw new Error("Unable to refresh playback credentials");
+    }
+    return response.json();
+  },
+});
+```
 
 ---
 
