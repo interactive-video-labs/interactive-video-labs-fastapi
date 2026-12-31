@@ -229,26 +229,35 @@ the generated credential. Pass its instance to `create_router` with
 `audit_hook=...`.
 
 Connect the player's `onStreamTokenExpiring` callback to the refresh route and
-return the response JSON in the core `StreamTokenResponse` shape:
+return the response JSON (which includes `expiresAt` in epoch ms and optional
+`fallbackUrls` serialized with camelCase aliases):
 
 ```typescript
 const player = new InteractiveVideoPlayer({
   // ...video and player configuration
-  onStreamTokenExpiring: async () => {
-    const response = await fetch("/api/ivl/stream-token/refresh", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        session_id: sessionId,
-        video_id: videoId,
-        segment_id: currentSegmentId,
-        ttl_seconds: 300,
-      }),
-    });
-    if (!response.ok) {
-      throw new Error("Unable to refresh playback credentials");
-    }
-    return response.json();
+  protection: {
+    expiresAt: initialToken.expiresAt,
+    fallbackUrls: initialToken.fallbackUrls,
+    onStreamTokenExpiring: async (ctx) => {
+      const response = await fetch("/api/ivl/stream-token/refresh", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          session_id: sessionId,
+          video_id: videoId,
+          segment_id: currentSegmentId,
+          ttl_seconds: 300,
+          reason: ctx.reason,
+          failedUrl: ctx.failedUrl,
+          statusCode: ctx.statusCode,
+          currentTime: ctx.currentTime,
+        }),
+      });
+      if (!response.ok) {
+        throw new Error("Unable to refresh playback credentials");
+      }
+      return response.json();
+    },
   },
 });
 ```

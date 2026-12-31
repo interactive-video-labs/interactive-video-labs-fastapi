@@ -9,11 +9,14 @@ homepage = "https://github.com/interactive-video-labs"
 repository = "https://github.com/interactive-video-labs/interactive-video-labs-fastapi"
 packages = [{ include = "interactive_video_labs_fastapi", from = "." }]
 
+[tool.poetry.scripts]
+ivlabs-fastapi = "interactive_video_labs_fastapi.cli:main"
+
 [tool.poetry.dependencies]
 python = "^3.10"
 fastapi = ">=0.115"
 uvicorn = { version = ">=0.30", extras = ["standard"] }
-interactive-video-labs-core = ">=0.3.2"
+interactive-video-labs-core = "^0.4.0"
 sqlalchemy = ">=2.0"
 aiosqlite = ">=0.20"
 
