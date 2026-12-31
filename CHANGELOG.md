@@ -1,3 +1,25 @@
+## v0.4.0 — 2026-12-31
+
+### ✨ Features
+
+- add multi-CDN fallback, expiresAt normalization, and refresh context contracts (`c0b22a5`)
+
+### 📚 Documentation
+
+- readme updated (`d2f7010`)
+
+### 🔧 Chores & Dependencies
+
+- script rename ivlabs-server (`8ab9324`)
+
+### 📝 Other Changes
+
+- Merge pull request #26 from taj54/main (`aca80d6`)
+- Merge pull request #25 from interactive-video-labs/dependabot/pip/interactive-video-labs-core-0.3.3 (`954d9e2`)
+- Merge pull request #24 from interactive-video-labs/dependabot/github_actions/dot-github/workflows/taj54/universal-version-bump-1.7.2 (`6b8f126`)
+- Bump interactive-video-labs-core from 0.3.2 to 0.3.3 (`0d43382`)
+- Bump taj54/universal-version-bump in /.github/workflows (`fc5d4bc`)
+
 ## v0.3.2 2026-12-12
 
 ### Changed
