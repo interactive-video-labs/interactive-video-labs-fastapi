@@ -101,7 +101,7 @@ The default database URL is `sqlite+aiosqlite:///./interactive_video.db`.
 ### 2. Run the server
 
 ```bash
-poetry run ivlabs-fastapi
+poetry run ivlabs-server
 ```
 
 The application creates the core ORM tables during startup and closes the database engine during shutdown.

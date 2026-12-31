@@ -10,7 +10,7 @@ repository = "https://github.com/interactive-video-labs/interactive-video-labs-f
 packages = [{ include = "interactive_video_labs_fastapi", from = "." }]
 
 [tool.poetry.scripts]
-ivlabs-fastapi = "interactive_video_labs_fastapi.cli:main"
+ivlabs-server = "interactive_video_labs_fastapi.cli:main"
 
 [tool.poetry.dependencies]
 python = "^3.10"
